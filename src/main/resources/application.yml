@@ -1,0 +1,38 @@
+server:
+  port: 8123
+
+spring:
+  application:
+    name: spring-ai-qwen-reactagent-demo
+  ai:
+    dashscope:
+      api-key: ${AI_DASHSCOPE_API_KEY:sk-35c94e8ada3c4497a6c8d9e9ac12254f}
+      chat:
+        options:
+          model: ${AI_QWEN_MODEL:qwen-plus}
+          temperature: ${AI_QWEN_TEMPERATURE:0.7}
+          top-p: ${AI_QWEN_TOP_P:0.8}
+          max-tokens: ${AI_QWEN_MAX_TOKENS:1000}
+
+app:
+  ai:
+    qwen:
+      default-system-prompt: ${AI_QWEN_SYSTEM_PROMPT:你是一个用于学习 Spring AI 的中文助理。回答尽量清晰、简洁。}
+  agent:
+    name: ${AI_AGENT_NAME:qwen_weather_agent}
+    max-model-calls: ${AI_AGENT_MAX_MODEL_CALLS:6}
+    system-prompt: |
+      你是一个用于学习 Spring AI Alibaba ReactAgent 的中文助理。
+      当用户询问天气但没有提供城市时，先调用 getUserLocation 获取用户位置。
+      然后调用 getWeatherForLocation 获取天气。
+      回答时先直接给结论，再补一句说明是否调用了工具。
+  observability:
+    chat-model:
+      enabled: true
+      log-prompt-text: true
+      log-response-text: true
+      max-text-length: 300
+
+logging:
+  level:
+    root: INFO
